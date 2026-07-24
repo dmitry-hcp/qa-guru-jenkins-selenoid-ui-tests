@@ -50,7 +50,7 @@ public class StudentRegistrationFormTests extends TestBase {
                     .resultsContainerTableRowShouldHave("Hobbies", randomTestData.hobbyValue)
                     .resultsContainerTableRowShouldHave("Picture", randomTestData.pictureFileName)
                     .resultsContainerTableRowShouldHave("Address", randomTestData.userAddress)
-                    .resultsContainerTableRowShouldHave("State and City", randomTestData.firstName);
+                    .resultsContainerTableRowShouldHave("State and City", randomTestData.stateAndCityValue);
         });
     }
 
