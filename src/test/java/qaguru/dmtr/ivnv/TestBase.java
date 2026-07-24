@@ -6,11 +6,16 @@ import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.remote.DesiredCapabilities;
 import qaguru.dmtr.ivnv.helpers.Attach;
 import qaguru.dmtr.ivnv.pages.TextBoxPage;
 import qaguru.dmtr.ivnv.pages.StudentRegistrationFormPage;
 import qaguru.dmtr.ivnv.pages.components.TableComponent;
 import qaguru.dmtr.ivnv.testdata.RandomTestData;
+
+import java.util.List;
+import java.util.Map;
 
 import static com.codeborne.selenide.Selenide.*;
 
@@ -24,6 +29,15 @@ public class TestBase {
     public static void setup() {
         Configuration.baseUrl = "https://demoqa.com";
         Configuration.browserSize = "1280x1024";
+        DesiredCapabilities capabilities = new DesiredCapabilities();
+        ChromeOptions chromeOptions = new ChromeOptions();
+        chromeOptions.addArguments(List.of("--disable-dev-shm-usage", "--no-sandbox"));
+        capabilities.setCapability(ChromeOptions.CAPABILITY, chromeOptions);
+        capabilities.setCapability("selenoid:options", Map.<String, Object>of(
+                "enableVNC", true,
+                "enableVideo", true
+        ));
+        Configuration.browserCapabilities = capabilities;
         Configuration.remote = "https://user1:1234@selenoid.qa.guru/wd/hub";
     }
 
