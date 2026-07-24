@@ -1,1 +1,5 @@
-here are my module 3 homework 4 solution
+DemoQa UI tests featuring:
+
+* Page Object pattern
+* Allure report 
+* Remote Selenoid config 

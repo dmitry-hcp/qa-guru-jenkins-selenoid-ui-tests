@@ -8,21 +8,22 @@ repositories {
 }
 
 dependencies {
-    testImplementation ("com.codeborne:selenide:7.16.1")
+    testImplementation ("com.codeborne:selenide:7.17.0")
     testImplementation ("org.junit.jupiter:junit-jupiter:5.11.4")
+    testImplementation("io.qameta.allure:allure-selenide:2.35.3")
     testRuntimeOnly ("org.junit.platform:junit-platform-launcher")
     implementation ("net.datafaker:datafaker:2.7.0")
 }
 
 allure {
     report {
-        version.set("2.32.0")
+        version.set("2.35.3")
     }
     adapter { // отвечает за появление папочки build/allure-results
         aspectjWeaver.set(true) //обработка аннотации @Step
         frameworks {
             junit5 { //название фреймворка
-                adapterVersion.set("2.32.0") //версия интеграции фреймворка и Allure
+                adapterVersion.set("2.35.3") //версия интеграции фреймворка и Allure
             }
         }
     }
