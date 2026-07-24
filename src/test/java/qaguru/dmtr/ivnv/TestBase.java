@@ -1,8 +1,11 @@
 package qaguru.dmtr.ivnv;
 
 import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.logevents.SelenideLogger;
+import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import qaguru.dmtr.ivnv.pages.TextBoxPage;
 import qaguru.dmtr.ivnv.pages.StudentRegistrationFormPage;
 import qaguru.dmtr.ivnv.pages.components.TableComponent;
@@ -21,6 +24,11 @@ public class TestBase {
         Configuration.baseUrl = "https://demoqa.com";
         Configuration.browserSize = "1280x1024";
         Configuration.remote = "https://user1:1234@selenoid.qa.guru/wd/hub";
+    }
+
+    @BeforeEach
+    void allureSetup() {
+        SelenideLogger.addListener("allure", new AllureSelenide());
     }
 
     @AfterEach

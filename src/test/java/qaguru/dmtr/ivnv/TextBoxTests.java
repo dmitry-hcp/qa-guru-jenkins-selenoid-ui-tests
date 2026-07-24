@@ -1,38 +1,58 @@
 package qaguru.dmtr.ivnv;
 
-import org.junit.jupiter.api.Disabled;
+import io.qameta.allure.Owner;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import static io.qameta.allure.Allure.step;
 import static qaguru.dmtr.ivnv.config.Endpoints.*;
 
+@Owner("Dmitry Ivanov")
 public class TextBoxTests extends TestBase {
 
     @Test
-    void shouldSubmitSimpleFormSWithValidData() {
-        textBoxPage
-                .openPage(TEXT_BOX)
-                .removeDemoQaObstructiveElements()
-                .typeUserName(randomTestData.studentFullName)
-                .submitForm()
-                .fieldShouldHaveValue("name", "Name:" + randomTestData.studentFullName)
-                .fieldShouldNotExist("email")
-                .fieldShouldNotExist("currentAddress")
-                .fieldShouldNotExist("permanentAddress");
+    @DisplayName("Form should be submitted with valid data")
+    void shouldSubmitSimpleFormWithValidData() {
+        step("Open Text Box Page", () ->
+                textBoxPage.openPage(TEXT_BOX));
+        step("Fill form", () -> {
+            textBoxPage
+                    .removeDemoQaObstructiveElements()
+                    .typeUserName(randomTestData.studentFullName)
+                    .submitForm();
+        });
+        step("Verify submitted data", () -> {
+            textBoxPage
+                    .fieldShouldHaveValue("name", "Name:" + randomTestData.studentFullName)
+                    .fieldShouldNotExist("email")
+                    .fieldShouldNotExist("currentAddress")
+                    .fieldShouldNotExist("permanentAddress");
+        });
     }
 
     @Test
-    void shouldNotSubmitSimpleFormSWithWrongEmail() {
-        textBoxPage
-                .openPage(TEXT_BOX)
-                .removeDemoQaObstructiveElements()
-                .typeUserName(randomTestData.studentFullName)
-                .submitForm()
-                .typeUserName(randomTestData.studentFullName)
-                .typeUserEmail(randomTestData.invalidUserEmail)
-                .submitForm()
-                .fieldShouldHaveValue("name", "Name:" + randomTestData.studentFullName)
-                .fieldShouldNotExist("email")
-                .fieldShouldNotExist("currentAddress")
-                .fieldShouldNotExist("permanentAddress");
+    @DisplayName("Form should not accept invalid email")
+    void shouldNotSubmitSimpleFormWithWrongEmail() {
+        step("Open Text Box Page", () ->
+                textBoxPage.openPage(TEXT_BOX));
+        step("Submit form without email", () -> {
+            textBoxPage
+                    .removeDemoQaObstructiveElements()
+                    .typeUserName(randomTestData.studentFullName)
+                    .submitForm();
+        });
+        step("Try to submit form with invalid email", () -> {
+            textBoxPage
+                    .typeUserName(randomTestData.studentFullName)
+                    .typeUserEmail(randomTestData.invalidUserEmail)
+                    .submitForm();
+        });
+        step("Verify submitted data", () -> {
+            textBoxPage
+                    .fieldShouldHaveValue("name", "Name:" + randomTestData.studentFullName)
+                    .fieldShouldNotExist("email")
+                    .fieldShouldNotExist("currentAddress")
+                    .fieldShouldNotExist("permanentAddress");
+        });
     }
 }

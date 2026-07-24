@@ -17,7 +17,7 @@ dependencies {
 
 allure {
     report {
-        version.set("2.35.3")
+        version.set("2.34.1")
     }
     adapter { // отвечает за появление папочки build/allure-results
         aspectjWeaver.set(true) //обработка аннотации @Step
