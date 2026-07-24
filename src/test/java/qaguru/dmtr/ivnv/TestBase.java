@@ -20,6 +20,7 @@ public class TestBase {
     public static void setup() {
         Configuration.baseUrl = "https://demoqa.com";
         Configuration.browserSize = "1280x1024";
+        Configuration.remote = "https://user1:1234@selenoid.qa.guru/wd/hub";
     }
 
     @AfterEach

@@ -7,7 +7,6 @@ import static qaguru.dmtr.ivnv.config.Endpoints.*;
 
 public class TextBoxTests extends TestBase {
 
-    @Disabled
     @Test
     void shouldSubmitSimpleFormSWithValidData() {
         textBoxPage
