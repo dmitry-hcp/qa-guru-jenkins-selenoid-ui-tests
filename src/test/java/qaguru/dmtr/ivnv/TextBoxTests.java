@@ -13,11 +13,13 @@ public class TextBoxTests extends TestBase {
     @Test
     @DisplayName("Form should be submitted with valid data")
     void shouldSubmitSimpleFormWithValidData() {
-        step("Open Text Box Page", () ->
-                textBoxPage.openPage(TEXT_BOX));
+        step("Open Text Box Page", () -> {
+            textBoxPage
+                    .openPage(TEXT_BOX)
+                    .removeDemoQaObstructiveElements();
+        });
         step("Fill form", () -> {
             textBoxPage
-                    .removeDemoQaObstructiveElements()
                     .typeUserName(randomTestData.studentFullName)
                     .submitForm();
         });
@@ -33,8 +35,11 @@ public class TextBoxTests extends TestBase {
     @Test
     @DisplayName("Form should not accept invalid email")
     void shouldNotSubmitSimpleFormWithWrongEmail() {
-        step("Open Text Box Page", () ->
-                textBoxPage.openPage(TEXT_BOX));
+        step("Open Text Box Page", () -> {
+            textBoxPage
+                    .openPage(TEXT_BOX)
+                    .removeDemoQaObstructiveElements();
+        });
         step("Submit form without email", () -> {
             textBoxPage
                     .removeDemoQaObstructiveElements()

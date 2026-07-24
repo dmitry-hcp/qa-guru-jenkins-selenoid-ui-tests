@@ -6,6 +6,7 @@ import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
+import qaguru.dmtr.ivnv.helpers.Attach;
 import qaguru.dmtr.ivnv.pages.TextBoxPage;
 import qaguru.dmtr.ivnv.pages.StudentRegistrationFormPage;
 import qaguru.dmtr.ivnv.pages.components.TableComponent;
@@ -32,7 +33,11 @@ public class TestBase {
     }
 
     @AfterEach
-    void tearDown() {
+    void addAttachments() {
+        Attach.screenshotAs("Last screenshot");
+        Attach.pageSource();
+        Attach.browserConsoleLogs();
+        Attach.addVideo();
         closeWebDriver();
     }
 
