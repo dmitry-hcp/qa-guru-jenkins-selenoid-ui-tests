@@ -17,11 +17,13 @@ public class StudentRegistrationFormTests extends TestBase {
     @Story("Successful registration")
     @DisplayName("Form should submit with all valid fields")
     void shouldSubmitWithValidData() {
-        step("Open Student Registration page", () ->
-                studentRegistrationFormPage.openPage(AUTOMATION_PRACTICE_FORM));
+        step("Open Student Registration page", () -> {
+            studentRegistrationFormPage
+                    .openPage(AUTOMATION_PRACTICE_FORM)
+                    .removeDemoQaObstructiveElements();
+        });
         step("Fill registration data", () -> {
             studentRegistrationFormPage
-                    .removeDemoQaObstructiveElements()
                     .typeUserFirstName(randomTestData.firstName)
                     .typeUserLastName(randomTestData.lastName)
                     .typeUserEmail(randomTestData.validUserEmail)
@@ -56,11 +58,13 @@ public class StudentRegistrationFormTests extends TestBase {
     @Story("Successful registration")
     @DisplayName("Form should submit with valid required fields")
     void shouldSubmitWithValidRequiredFields() {
-        step("Open Student Registration page", () ->
-                studentRegistrationFormPage.openPage(AUTOMATION_PRACTICE_FORM));
+        step("Open Student Registration page", () -> {
+            studentRegistrationFormPage
+                    .openPage(AUTOMATION_PRACTICE_FORM)
+                    .removeDemoQaObstructiveElements();
+        });
         step("Fill registration data", () -> {
             studentRegistrationFormPage
-                    .removeDemoQaObstructiveElements()
                     .typeUserFirstName(randomTestData.firstName)
                     .typeUserLastName(randomTestData.lastName)
                     .setGender(randomTestData.userGender)
@@ -88,11 +92,13 @@ public class StudentRegistrationFormTests extends TestBase {
     @Story("Unsuccessful registration")
     @DisplayName("Form should not submit without first name")
     void shouldNotSubmitWithoutFirstName() {
-        step("Open Student Registration page", () ->
-                studentRegistrationFormPage.openPage(AUTOMATION_PRACTICE_FORM));
+        step("Open Student Registration page", () -> {
+            studentRegistrationFormPage
+                    .openPage(AUTOMATION_PRACTICE_FORM)
+                    .removeDemoQaObstructiveElements();
+        });
         step("Fill registration data without first name", () -> {
             studentRegistrationFormPage
-                    .removeDemoQaObstructiveElements()
                     .typeUserLastName(randomTestData.lastName)
                     .setGender(randomTestData.userGender)
                     .typeUserMobileNumber(randomTestData.validUserMobileNumber)
@@ -108,11 +114,13 @@ public class StudentRegistrationFormTests extends TestBase {
     @Story("Unsuccessful registration")
     @DisplayName("Form should not submit without last name")
     void shouldNotSubmitWithoutLastName() {
-        step("Open Student Registration page", () ->
-                studentRegistrationFormPage.openPage(AUTOMATION_PRACTICE_FORM));
+        step("Open Student Registration page", () -> {
+            studentRegistrationFormPage
+                    .openPage(AUTOMATION_PRACTICE_FORM)
+                    .removeDemoQaObstructiveElements();
+        });
         step("Fill registration data without last name", () -> {
             studentRegistrationFormPage
-                    .removeDemoQaObstructiveElements()
                     .typeUserFirstName(randomTestData.firstName)
                     .setGender(randomTestData.userGender)
                     .typeUserMobileNumber(randomTestData.validUserMobileNumber)
@@ -128,11 +136,13 @@ public class StudentRegistrationFormTests extends TestBase {
     @Story("Unsuccessful registration")
     @DisplayName("Form should not submit without gender")
     void shouldNotSubmitWithoutGender() {
-        step("Open Student Registration page", () ->
-                studentRegistrationFormPage.openPage(AUTOMATION_PRACTICE_FORM));
+        step("Open Student Registration page", () -> {
+            studentRegistrationFormPage
+                    .openPage(AUTOMATION_PRACTICE_FORM)
+                    .removeDemoQaObstructiveElements();
+        });
         step("Fill registration data without gender", () -> {
             studentRegistrationFormPage
-                    .removeDemoQaObstructiveElements()
                     .typeUserFirstName(randomTestData.firstName)
                     .typeUserLastName(randomTestData.lastName)
                     .typeUserMobileNumber(randomTestData.validUserMobileNumber)
@@ -148,11 +158,13 @@ public class StudentRegistrationFormTests extends TestBase {
     @Story("Unsuccessful registration")
     @DisplayName("Form should not submit without mobile number")
     void shouldNotSubmitWithoutMobileNumber() {
-        step("Open Student Registration page", () ->
-                studentRegistrationFormPage.openPage(AUTOMATION_PRACTICE_FORM));
+        step("Open Student Registration page", () -> {
+            studentRegistrationFormPage
+                    .openPage(AUTOMATION_PRACTICE_FORM)
+                    .removeDemoQaObstructiveElements();
+        });
         step("Fill registration data without mobile number", () -> {
             studentRegistrationFormPage
-                    .removeDemoQaObstructiveElements()
                     .typeUserFirstName(randomTestData.firstName)
                     .typeUserLastName(randomTestData.lastName)
                     .setGender(randomTestData.userGender)
@@ -168,11 +180,13 @@ public class StudentRegistrationFormTests extends TestBase {
     @Story("Unsuccessful registration")
     @DisplayName("Form should not submit with wrong mobile number")
     void shouldNotSubmitWithWrongMobileNumber() {
-        step("Open Student Registration page", () ->
-                studentRegistrationFormPage.openPage(AUTOMATION_PRACTICE_FORM));
+        step("Open Student Registration page", () -> {
+            studentRegistrationFormPage
+                    .openPage(AUTOMATION_PRACTICE_FORM)
+                    .removeDemoQaObstructiveElements();
+        });
         step("Fill registration data with wrong mobile number", () -> {
             studentRegistrationFormPage
-                    .removeDemoQaObstructiveElements()
                     .typeUserFirstName(randomTestData.firstName)
                     .typeUserLastName(randomTestData.lastName)
                     .setGender(randomTestData.userGender)
