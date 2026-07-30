@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.remote.DesiredCapabilities;
+import qaguru.dmtr.ivnv.config.Config;
 import qaguru.dmtr.ivnv.helpers.Attach;
 import qaguru.dmtr.ivnv.pages.TextBoxPage;
 import qaguru.dmtr.ivnv.pages.StudentRegistrationFormPage;
@@ -20,6 +21,7 @@ import java.util.Map;
 import static com.codeborne.selenide.Selenide.*;
 
 public class TestBase {
+//    Config config = new Config();
     TextBoxPage textBoxPage =  new TextBoxPage();
     StudentRegistrationFormPage studentRegistrationFormPage =  new StudentRegistrationFormPage();
     TableComponent tableComponent = new TableComponent();
@@ -27,7 +29,10 @@ public class TestBase {
 
     @BeforeAll
     public static void setup() {
-        Configuration.baseUrl = "https://demoqa.com";
+//        Configuration.baseUrl = "https://demoqa.com";
+        Configuration.baseUrl = Config.baseUrl;
+//        Configuration.remote = "https://user1:1234@selenoid.qa.guru/wd/hub";
+        Configuration.remote = Config.remote;
         Configuration.browserSize = "1280x1024";
         DesiredCapabilities capabilities = new DesiredCapabilities();
         ChromeOptions chromeOptions = new ChromeOptions();
@@ -38,7 +43,6 @@ public class TestBase {
                 "enableVideo", true
         ));
         Configuration.browserCapabilities = capabilities;
-        Configuration.remote = "https://user1:1234@selenoid.qa.guru/wd/hub";
     }
 
     @BeforeEach
