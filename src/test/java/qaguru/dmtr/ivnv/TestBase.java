@@ -21,7 +21,6 @@ import java.util.Map;
 import static com.codeborne.selenide.Selenide.*;
 
 public class TestBase {
-//    Config config = new Config();
     TextBoxPage textBoxPage =  new TextBoxPage();
     StudentRegistrationFormPage studentRegistrationFormPage =  new StudentRegistrationFormPage();
     TableComponent tableComponent = new TableComponent();
@@ -29,11 +28,12 @@ public class TestBase {
 
     @BeforeAll
     public static void setup() {
-//        Configuration.baseUrl = "https://demoqa.com";
         Configuration.baseUrl = Config.baseUrl;
-//        Configuration.remote = "https://user1:1234@selenoid.qa.guru/wd/hub";
         Configuration.remote = Config.remote;
-        Configuration.browserSize = "1280x1024";
+        Configuration.browser = Config.browser;
+        Configuration.browserVersion = Config.browserVersion;
+        Configuration.browserSize = Config.browserSize;
+        Configuration.headless = Config.headless;
         DesiredCapabilities capabilities = new DesiredCapabilities();
         ChromeOptions chromeOptions = new ChromeOptions();
         chromeOptions.addArguments(List.of("--disable-dev-shm-usage", "--no-sandbox"));
